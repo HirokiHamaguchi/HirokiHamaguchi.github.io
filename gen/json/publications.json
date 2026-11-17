@@ -11,7 +11,8 @@
     "venue": "arXiv",
     "category": "preprint",
     "excerpt": {
-      "ja": "決定変数に依存した分布シフト下における適応的勾配法"
+      "ja": "決定変数に依存した分布シフト下における適応的勾配法",
+      "en": "Adaptive gradient methods for optimization with decision-dependent distributions"
     },
     "url_slug": "Adaptive-Gradient-Based-Methods-for-a-Broader-Class-of-Optimization-Problems-under-Performative-Prediction",
     "paper_url": "https://arxiv.org/abs/2607.26562"
@@ -30,7 +31,8 @@
     "venue": "arXiv",
     "category": "preprint",
     "excerpt": {
-      "ja": "有限深さ時空間格子手術による資源効率的なFTQC"
+      "ja": "有限深さ時空間格子手術による資源効率的なFTQC",
+      "en": "Resource-efficient fault-tolerant quantum computation using bounded-depth spacetime lattice surgery"
     },
     "url_slug": "Bounded-depth-spacetime-lattice-surgery-for-resource-efficient-fault-tolerant-quantum-computation",
     "paper_url": "https://arxiv.org/abs/2606.21192"
@@ -46,7 +48,8 @@
     "venue": "arXiv",
     "category": "preprint",
     "excerpt": {
-      "ja": "不正確な関数値下における実用的な正則化準ニュートン法"
+      "ja": "不正確な関数値下における実用的な正則化準ニュートン法",
+      "en": "Practical regularized quasi-Newton methods with inexact function values"
     },
     "url_slug": "Practical-Regularized-Quasi-Newton-Methods-with-Inexact-Function-Values",
     "paper_url": "https://arxiv.org/abs/2603.10642"
@@ -63,7 +66,8 @@
     "venue": "Physical Review Applied",
     "category": "manuscript",
     "excerpt": {
-      "ja": "Stabilizer Fidelityの高速計算"
+      "ja": "Stabilizer Fidelityの高速計算",
+      "en": "Fast computation of stabilizer fidelity"
     },
     "url_slug": "Faster-Computation-of-Nonstabilizerness",
     "paper_url": "https://link.aps.org/doi/10.1103/PhysRevApplied.23.014069"
@@ -79,7 +83,8 @@
     "venue": "Journal of Graph Algorithms and Applications",
     "category": "manuscript",
     "excerpt": {
-      "ja": "座標ニュートン方向を用いたFruchterman--Reingold力モデルの初期配置"
+      "ja": "座標ニュートン方向を用いたFruchterman--Reingold力モデルの初期配置",
+      "en": "Initial placement for the Fruchterman--Reingold force model using a coordinate Newton direction"
     },
     "url_slug": "Initial-Placement-for-Fruchterman-Reingold-Force-Model-with-Coordinate-Newton-Direction",
     "paper_url": "https://doi.org/10.7155/jgaa.v30i1.3113",
@@ -96,7 +101,8 @@
     "venue": "Quantum",
     "category": "manuscript",
     "excerpt": {
-      "ja": "Robustness of Magicの計算のためのハンドブック"
+      "ja": "Robustness of Magicの計算のためのハンドブック",
+      "en": "A handbook for computing the robustness of magic"
     },
     "url_slug": "Handbook-for-Quantifying-Robustness-of-Magic",
     "paper_url": "https://quantum-journal.org/papers/q-2024-09-05-1461/",
@@ -112,7 +118,8 @@
     "venue": "arXiv",
     "category": "preprint",
     "excerpt": {
-      "ja": "一様ランダムなエントリからの低ランクテンソル補完におけるサンプル複雑度"
+      "ja": "一様ランダムなエントリからの低ランクテンソル補完におけるサンプル複雑度",
+      "en": "Sample complexity of low-rank tensor recovery from uniformly random entries"
     },
     "url_slug": "Sample-Complexity-of-Low-rank-Tensor-Recovery-from-Uniformly-Random-Entries",
     "paper_url": "https://arxiv.org/abs/2408.03504"
@@ -120,12 +127,19 @@
   {
     "pub_date": "2023-10-19",
     "title": "魔法状態評価の大規模化に向けた効率的アルゴリズム",
+    "title_en": "Efficient Algorithms for Large-Scale Magic State Quantification",
     "authors": [
       "浜口広樹",
       "浜田航宇",
       "吉岡信行"
     ],
+    "authors_en": [
+      "Hiroki Hamaguchi",
+      "Kou Hamada",
+      "Nobuyuki Yoshioka"
+    ],
     "venue": "情報処理学会研究報告",
+    "venue_en": "IPSJ SIG Technical Reports",
     "category": "technical_report",
     "excerpt": {
       "ja": "Handbook for Quantifying Robustness of Magicの日本語版",

@@ -13,6 +13,18 @@ def validate_excerpts(data):
     for index, item in enumerate(data, start=1):
         assert isinstance(item, dict), f"Publication #{index} must be an object"
         title = item.get("title", f"Publication #{index}")
+        for field in ("title_en", "venue_en"):
+            if field in item:
+                assert isinstance(item[field], str) and item[field].strip(), (
+                    f"{title}: {field} must be a nonempty string"
+                )
+        if "authors_en" in item:
+            assert isinstance(item["authors_en"], list) and len(
+                item["authors_en"]
+            ) == len(item["authors"]), f"{title}: authors_en must match the original author list"
+            assert all(
+                isinstance(name, str) and name.strip() for name in item["authors_en"]
+            ), f"{title}: authors_en must contain nonempty names"
         excerpt = item.get("excerpt")
         assert isinstance(excerpt, dict), f"{title}: excerpt must be an object"
         assert "ja" in excerpt, f"{title}: excerpt.ja is required"
@@ -70,6 +82,14 @@ def publications(dirname: str, html_escape: Callable[[str], str]):
         md = '---\ntitle: "' + item.title + '"'
 
         md += "\nauthors: '" + ", ".join(item.authors) + "'"
+
+        # Retain original bibliographic metadata; translations only affect display.
+        for field in ("title_en", "authors_en", "venue_en"):
+            value = item.get(field)
+            if isinstance(value, list):
+                value = ", ".join(value)
+            if isinstance(value, str):
+                md += "\n" + field + ": " + json.dumps(value, ensure_ascii=False)
 
         md += "\ncollection: publications"
 

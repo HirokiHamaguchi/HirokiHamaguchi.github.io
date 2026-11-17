@@ -5,6 +5,7 @@ collection: publications
 category: manuscript
 permalink: /publication/2026-11-02-Initial-Placement-for-Fruchterman-Reingold-Force-Model-with-Coordinate-Newton-Direction
 excerpt: "座標ニュートン方向を用いたFruchterman--Reingold力モデルの初期配置"
+excerpt_en: "Initial placement for the Fruchterman--Reingold force model using a coordinate Newton direction"
 date: 2026-11-02
 venue: 'Journal of Graph Algorithms and Applications'
 paperurl: 'https://doi.org/10.7155/jgaa.v30i1.3113'

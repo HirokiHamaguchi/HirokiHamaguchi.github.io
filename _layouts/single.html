@@ -31,7 +31,10 @@ layout: default
     <div class="page__inner-wrap">
       {% unless page.header.overlay_color or page.header.overlay_image %}
         <header>
-          {% if page.title and page.url != '/' %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
+          {% if page.title and page.url != '/' %}
+            {% assign title = page.title | markdownify | remove: "<p>" | remove: "</p>" %}
+            <h1 class="page__title" itemprop="headline">{% include translated-value.html value=title english=page.title_en %}</h1>
+          {% endif %}
         {% if page.modified %}
           <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {% include translated.html key="published_date" %}: </strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
         {% endif %}
@@ -39,15 +42,15 @@ layout: default
         {% if page.collection == 'teaching' %}
           <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.collection == 'publications' %}
-          <p><i class="fa fa-user" aria-hidden="true"></i> {{ page.authors }}</p>
+          <p><i class="fa fa-user" aria-hidden="true"></i> {% include translated-value.html value=page.authors english=page.authors_en %}</p>
           {% if page.category == 'preprint' %}
-            <p>{% include translated.html key="submitted" %} <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y-%m-%d" }}</p>
+            <p>{% include translated.html key="submitted" %} <i>{% include translated-value.html value=page.venue english=page.venue_en %}</i>, {{ page.date | default: "1900-01-01" | date: "%Y-%m-%d" }}</p>
           {% else %}
-            <p>{% include translated.html key="published" %} <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y-%m-%d" }}</p>
+            <p>{% include translated.html key="published" %} <i>{% include translated-value.html value=page.venue english=page.venue_en %}</i>, {{ page.date | default: "1900-01-01" | date: "%Y-%m-%d" }}</p>
           {% endif %}
         {% elsif page.collection == 'talks' %}
-          <p><i class="fa fa-user" aria-hidden="true"></i> {{ page.authors }}</p>
-          <p>{% include translated.html key="presented" %} <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y-%m-%d" }}</p>
+          <p><i class="fa fa-user" aria-hidden="true"></i> {% include translated-value.html value=page.authors english=page.authors_en %}</p>
+          <p>{% include translated.html key="presented" %} <i>{% include translated-value.html value=page.venue english=page.venue_en %}</i>, {{ page.date | default: "1900-01-01" | date: "%Y-%m-%d" }}</p>
         {% endif %}
         </header>
       {% endunless %}

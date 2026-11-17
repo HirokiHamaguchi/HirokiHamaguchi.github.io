@@ -1,0 +1,6 @@
+{%- comment -%}Original metadata remains the fallback for records without translations.{%- endcomment -%}
+{%- if include.english and include.english != empty -%}
+<span data-site-language="ja" lang="ja">{{ include.value }}</span><span data-site-language="en" lang="en" hidden>{{ include.english | markdownify | remove: '<p>' | remove: '</p>' }}</span>
+{%- else -%}
+{{- include.value -}}
+{%- endif -%}

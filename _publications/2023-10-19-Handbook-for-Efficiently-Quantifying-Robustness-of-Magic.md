@@ -1,6 +1,9 @@
 ---
 title: "魔法状態評価の大規模化に向けた効率的アルゴリズム"
 authors: '浜口広樹, 浜田航宇, 吉岡信行'
+title_en: "Efficient Algorithms for Large-Scale Magic State Quantification"
+authors_en: "Hiroki Hamaguchi, Kou Hamada, Nobuyuki Yoshioka"
+venue_en: "IPSJ SIG Technical Reports"
 collection: publications
 category: technical_report
 permalink: /publication/2023-10-19-Handbook-for-Efficiently-Quantifying-Robustness-of-Magic

@@ -5,6 +5,7 @@ collection: publications
 category: manuscript
 permalink: /publication/2024-09-05-Handbook-for-Quantifying-Robustness-of-Magic
 excerpt: "Robustness of Magicの計算のためのハンドブック"
+excerpt_en: "A handbook for computing the robustness of magic"
 date: 2024-09-05
 venue: 'Quantum'
 paperurl: 'https://quantum-journal.org/papers/q-2024-09-05-1461/'

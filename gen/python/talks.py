@@ -2,13 +2,25 @@ import json
 import os
 from typing import Callable
 
-import numpy as np
 import pandas as pd
 
 
 def talks(dirname: str, html_escape: Callable[[str], str]):
     with open(os.path.join(dirname, "json/talks.json"), "r", encoding="utf-8") as file:
         data = json.load(file)
+
+    # Validate translations before overwriting any generated pages.
+    for item in data:
+        for field in ("title_en", "venue_en", "location_en"):
+            if field in item:
+                assert isinstance(item[field], str) and item[field].strip(), field
+        if "authors_en" in item:
+            assert isinstance(item["authors_en"], list) and len(
+                item["authors_en"]
+            ) == len(item["authors"]), "authors_en must match the original author list"
+            assert all(
+                isinstance(name, str) and name.strip() for name in item["authors_en"]
+            ), "authors_en must contain nonempty names"
 
     talks = pd.DataFrame(data)
 
@@ -19,6 +31,14 @@ def talks(dirname: str, html_escape: Callable[[str], str]):
         md = '---\ntitle: "' + item.title + '"'
 
         md += "\nauthors: '" + ", ".join(item.authors) + "'"
+
+        # Preserve original metadata for Japanese display and map geocoding.
+        for field in ("title_en", "authors_en", "venue_en", "location_en"):
+            value = item.get(field)
+            if isinstance(value, list):
+                value = ", ".join(value)
+            if isinstance(value, str):
+                md += "\n" + field + ": " + json.dumps(value, ensure_ascii=False)
 
         md += "\ncollection: talks" + "\n"
 
@@ -44,18 +64,21 @@ def talks(dirname: str, html_escape: Callable[[str], str]):
         if len(str(item.slide_url)) > 3:
             md += "slide_url: " + str(item.slide_url) + "\n"
 
-        md += "---\n"
-
-        if len(str(item.talk_url)) > 3:
-            md += "\n[Link to the Page](" + item.talk_url + ")"
-
-            if item.poster_url is not np.nan:
-                md += " \\| [Download the Poster](" + item.poster_url + ")"
-
-            if item.slide_url is not np.nan:
-                md += " \\| [Download the Slide](" + item.slide_url + ")"
-
-            md += "\n"
+        # Explicit excerpts keep link labels bilingual on listings and detail pages.
+        links_ja = []
+        links_en = []
+        for field, label_ja, label_en in (
+            ("talk_url", "発表ページ", "Link to the Page"),
+            ("poster_url", "ポスターをダウンロード", "Download the Poster"),
+            ("slide_url", "スライドをダウンロード", "Download the Slides"),
+        ):
+            url = item.get(field)
+            if isinstance(url, str) and url:
+                links_ja.append(f"[{label_ja}]({url})")
+                links_en.append(f"[{label_en}]({url})")
+        md += "excerpt: " + json.dumps(" \\| ".join(links_ja), ensure_ascii=False) + "\n"
+        md += "excerpt_en: " + json.dumps(" \\| ".join(links_en), ensure_ascii=False) + "\n"
+        md += "---\n\n{% include page-excerpt.html %}\n"
 
         if "description" in item:
             md += html_escape(item.description) + "\n"

@@ -20,27 +20,27 @@
   <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
     <h2 class="archive__item-title" itemprop="headline">
       {% if post.link %}
-      <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i
+      <a href="{{ post.link }}">{% include translated-value.html value=title english=post.title_en %}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i
           class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
       {% else %}
-      <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
+      <a href="{{ base_path }}{{ post.url }}" rel="permalink">{% include translated-value.html value=title english=post.title_en %}</a>
       {% endif %}
     </h2>
 
     {% if post.collection == 'teaching' %}
     <p> {{ post.type }}, <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
     {% elsif post.collection == 'publications' %}
-    <p class="page__meta"><i class="fa fa-user" aria-hidden="true"></i> {{ post.authors }}</p>
+    <p class="page__meta"><i class="fa fa-user" aria-hidden="true"></i> {% include translated-value.html value=post.authors english=post.authors_en %}</p>
     {% if post.category == 'preprint' %}
-    <p class="page__meta">{% include translated.html key="submitted" %} <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }}
+    <p class="page__meta">{% include translated.html key="submitted" %} <i>{% include translated-value.html value=post.venue english=post.venue_en %}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }}
     </p>
     {% else %}
-    <p class="page__meta">{% include translated.html key="published" %} <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }}
+    <p class="page__meta">{% include translated.html key="published" %} <i>{% include translated-value.html value=post.venue english=post.venue_en %}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }}
     </p>
     {% endif %}
     {% elsif post.collection == 'talks' %}
-    <p class="page__meta"><i class="fa fa-user" aria-hidden="true"></i> {{ post.authors }}</p>
-    <p class="page__meta">{% include translated.html key="presented" %} <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }}</p>
+    <p class="page__meta"><i class="fa fa-user" aria-hidden="true"></i> {% include translated-value.html value=post.authors english=post.authors_en %}</p>
+    <p class="page__meta">{% include translated.html key="presented" %} <i>{% include translated-value.html value=post.venue english=post.venue_en %}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }}</p>
     {% endif %}
 
     {% unless post.collection == 'posts' or post.collection == 'diary' %}

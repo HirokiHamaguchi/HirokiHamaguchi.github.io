@@ -5,6 +5,7 @@ collection: publications
 category: preprint
 permalink: /publication/2026-06-19-Bounded-depth-spacetime-lattice-surgery-for-resource-efficient-fault-tolerant-quantum-computation
 excerpt: "有限深さ時空間格子手術による資源効率的なFTQC"
+excerpt_en: "Resource-efficient fault-tolerant quantum computation using bounded-depth spacetime lattice surgery"
 date: 2026-06-19
 venue: 'arXiv'
 paperurl: 'https://arxiv.org/abs/2606.21192'
