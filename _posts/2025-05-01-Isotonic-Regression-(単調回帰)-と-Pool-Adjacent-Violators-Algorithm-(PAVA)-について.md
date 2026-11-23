@@ -16,7 +16,7 @@ thumbnail: /images/thumbnails/2025-05-01-thumbnail.webp
 
 **Isotonic Regression** または **Monotonic Regression** (**単調回帰**) とは、訓練データに対する重み付き最小二乗近似となる数列を、単調非減少という制約付きで求める手法です。
 
-文献[^monotone] 及び [SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.isotonic_regression.html) では、$n$ 点からなるデータ $y=\lbrace y_i \rbrace_{i=1}^{n}$ と正の重み $w=\lbrace w_i \rbrace_{i=1}^{n}$ が与えられたとき、以下の最適化問題の解となる回帰値 $x=\lbrace x_i \rbrace_{i=1}^{n}$ を求めることと定義されます。
+文献[^monotone] 及び [SciPy](https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.isotonic_regression.html) では、$$n$$ 点からなるデータ $$y=\lbrace y_i \rbrace_{i=1}^{n}$$ と正の重み $$w=\lbrace w_i \rbrace_{i=1}^{n}$$ が与えられたとき、以下の最適化問題の解となる回帰値 $$x=\lbrace x_i \rbrace_{i=1}^{n}$$ を求めることと定義されます。
 
 $$
 \begin{align*}
@@ -27,7 +27,7 @@ $$
 
 なお、[Wikipedia](https://en.wikipedia.org/wiki/Isotonic_regression) 及び [scikit-learn](https://scikit-learn.org/stable/modules/generated/sklearn.isotonic.IsotonicRegression.html#sklearn.isotonic.IsotonicRegression) では、観測されるデータの添字部分についてより一般化した定義を採用していますが、本記事では上記のみを扱います。
 
-また、重み $w_i$ が全て1である、つまり、
+また、重み $$w_i$$ が全て1である、つまり、
 
 $$
 \begin{align*}
@@ -65,8 +65,8 @@ from scipy.optimize import isotonic_regression
 
 PAVA (Pool Adjacent Violators Algorithm) の擬似コードは以下のようになります。これは文献[^monotone]や文献[^Characterizing]でPAVAの初出とされている1955年の文献[^firstPAVA]、および文献[^MathProg] Section 3に基づきます。
 
-1. データ $y=\lbrace y_i \rbrace_{i=1}^n$ を $n$ 個のブロックに分割する。
-2. 隣接する (**Adjacent**) 2つのブロックで、前者の $y_i$ に関する重み付き平均が、後者のそれより大きいもの (**Violators**) を、あれば見つける。
+1. データ $$y=\lbrace y_i \rbrace_{i=1}^n$$ を $$n$$ 個のブロックに分割する。
+2. 隣接する (**Adjacent**) 2つのブロックで、前者の $$y_i$$ に関する重み付き平均が、後者のそれより大きいもの (**Violators**) を、あれば見つける。
 3. それらのブロックを結合する(**Pool**)。
 4. 2と3の操作を繰り返す。
 
@@ -82,7 +82,7 @@ PAVA (Pool Adjacent Violators Algorithm) の擬似コードは以下のように
 
 ![pava](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/905155/2b40ab96-d406-4c96-b57e-ead2949620c8.gif)
 
-<font color="#1f77b4">青い点が訓練データ $y=\lbrace y_i \rbrace_{i=1}^{n}$</font> で、<font color="2ca02c">緑の点が順次定められていく単調回帰 $x=\lbrace x_i \rbrace_{i=1}^{n}$</font> です。隣接するブロックどうしに<font color="red">制約違反(赤矢印)</font>がなくなったら終了で、<font color="ff7f0e">オレンジが出力される結果</font>を表しています。
+<font color="#1f77b4">青い点が訓練データ $$y=\lbrace y_i \rbrace_{i=1}^{n}$$</font> で、<font color="2ca02c">緑の点が順次定められていく単調回帰 $$x=\lbrace x_i \rbrace_{i=1}^{n}$$</font> です。隣接するブロックどうしに<font color="red">制約違反(赤矢印)</font>がなくなったら終了で、<font color="ff7f0e">オレンジが出力される結果</font>を表しています。
 
 ### 実装
 
@@ -95,8 +95,8 @@ PAVA (Pool Adjacent Violators Algorithm) の擬似コードは以下のように
 アルゴリズム毎の特徴的な違いとしては、以下が挙げられます。
 
 * 違反の見つけ方
-  * 古い手法だと最悪計算量が $O(n^2)$ になるものもあります。
-  * 近年の手法は大抵 $O(n)$ で済みます。
+  * 古い手法だと最悪計算量が $$O(n^2)$$ になるものもあります。
+  * 近年の手法は大抵 $$O(n)$$ で済みます。
 * up-and-down-blocks implementation (文献[^UpDown] Section 8など) についての差異
   * ブロックをマージするときに、後のブロック(Forward Check)と前のブロック(Backward Check)が制約違反しているかどうかを最大何個までチェックするか。
 * in-place かどうか
@@ -107,7 +107,9 @@ PAVA (Pool Adjacent Violators Algorithm) の擬似コードは以下のように
 
 ここではまず、SciPyでも用いられている`monotone`と呼ばれるPAVAの実装を示します。[monotone package](https://cran.r-project.org/web/packages/monotone/index.html) には以下のC言語のコードが包含されています ([GPL-3](https://cran.r-project.org/web/licenses/GPL-3)ライセンスですのでご注意下さい)。
 
-<details><summary>既存研究のコード (クリックして展開)</summary>
+<details markdown="1">
+
+<summary markdown="span">既存研究のコード (クリックして展開)</summary>
 
 ```c
 #include <stdlib.h>
@@ -175,7 +177,9 @@ void monotoneC( int *n, double* x, double* w )
 
 これをPythonに翻訳したのが以下です(こちらも翻訳の都合上、[GPL-3](https://cran.r-project.org/web/licenses/GPL-3)ライセンスです)。
 
-<details><summary>Pythonに翻訳したコード (クリックして展開)</summary>
+<details markdown="1">
+
+<summary markdown="span">Pythonに翻訳したコード (クリックして展開)</summary>
 
 ```python
 import numpy as np
@@ -280,15 +284,17 @@ def pava_readable(y: np.ndarray, w: Union[np.ndarray, None] = None) -> np.ndarra
 簡単に説明すると、
 
 * `Block` の stack である `blocks` を用意する
-* $i=0$ として、 `Block(x[i], w[i], i)` を `blocks` に追加する
+* $$i=0$$ として、 `Block(x[i], w[i], i)` を `blocks` に追加する
 * `blocks` の末尾2つが制約違反しているなら(`blocks[-2].mean >= blocks[-1].mean`)、両者をマージし、その重み付き平均をブロック内の答えとすることを繰り返す
-* $i \gets i+1$ として、最後まで上記の手続きを繰り返す
+* $$i \gets i+1$$ として、最後まで上記の手続きを繰り返す
 
 ということをしています。
 
 なお、これらのコードはランダムテストにより検証済みです。
 
-<details><summary>テスト・ビジュアライザ (クリックして展開)</summary>
+<details markdown="1">
+
+<summary markdown="span">テスト・ビジュアライザ (クリックして展開)</summary>
 
 ```python
 from sklearn.isotonic import IsotonicRegression
@@ -543,13 +549,15 @@ $$
 
 これは非空な閉凸集合(下図)上の狭義凸な二次関数を最小化する問題です。その為、最適解が存在し、かつ一意に定まることが分かります。以下ではこれを前提とします。
 
-<details><summary>より詳細な証明 (クリックして展開)</summary>
+<details markdown="1">
+
+<summary markdown="span">より詳細な証明 (クリックして展開)</summary>
 
 「非空な閉凸集合上の狭義凸な二次関数を最小化する問題」に最適解が存在すると言うには、少し注意が必要です。
 
-* 実行可能領域が閉でない(例: $x_1 < x_2$)と最適解が存在しない
-* 狭義凸でない(例: $w_1=0$)と最適解が一意に定まらない
-* 二次関数ではない(例: 目的関数が $1/x$ のように $\inf$ を達成しない)と最適解が一意に定まらない
+* 実行可能領域が閉でない(例: $$x_1 < x_2$$)と最適解が存在しない
+* 狭義凸でない(例: $$w_1=0$$)と最適解が一意に定まらない
+* 二次関数ではない(例: 目的関数が $$1/x$$ のように $$\inf$$ を達成しない)と最適解が一意に定まらない
 
 ことがそれぞれあり得るからです。
 
@@ -573,7 +581,7 @@ $$
 
 ![constraints_3d](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/905155/73662578-e8d7-495c-bf85-da7871096966.png)
 
-($n=3$ の場合の実行可能領域 $x_1 \leq x_2 \leq x_3$ の図示)
+($$n=3$$ の場合の実行可能領域 $$x_1 \leq x_2 \leq x_3$$ の図示)
 
 (余談ですが、この実行可領域はIsotonic Coneと呼ばれる錐であり、Isotonic Regressionはこの錐上へのEuclidean Projectionだとも理解できます(文献[^finiteDimensional] 1.8.15))
 
@@ -590,7 +598,7 @@ $$
 \end{align*}
 $$
 
-となります。その双対問題はLagrange乗数 $v = \lbrace v_i \rbrace_{i=1}^{n-1}$ を用いて、
+となります。その双対問題はLagrange乗数 $$v = \lbrace v_i \rbrace_{i=1}^{n-1}$$ を用いて、
 
 $$
 \begin{align*}
@@ -603,9 +611,9 @@ $$
 
 今回の凸最適化問題は[Slater条件](https://ja.wikipedia.org/wiki/%E3%82%B9%E3%83%AC%E3%83%BC%E3%82%BF%E3%83%BC%E3%81%AE%E6%9D%A1%E4%BB%B6)という制約想定を満たします。
 
-一般に、微分可能な関数による制約想定を満した最適化問題において、ある $x^\* \in \mathbb{R}^n$ がその最適解ならば、あるLagrange乗数 $v^\*$ が存在して、$(x^\*, v^\*)$ はKKT条件を満たします。つまり、KKT条件は最適性の必要条件です(文献[^yabe] 定理5.3)。
+一般に、微分可能な関数による制約想定を満した最適化問題において、ある $$x^* \in \mathbb{R}^n$$ がその最適解ならば、あるLagrange乗数 $$v^*$$ が存在して、$$(x^*, v^*)$$ はKKT条件を満たします。つまり、KKT条件は最適性の必要条件です(文献[^yabe] 定理5.3)。
 
-さらに、$g_i(x) \leq 0$ と $v_i \geq 0$ より、
+さらに、$$g_i(x) \leq 0$$ と $$v_i \geq 0$$ より、
 
 $$
 \begin{align*}
@@ -614,9 +622,9 @@ $$
 \end{align*}
 $$
 
-です。Slater条件を満たすならば双対ギャップが0、つまり主問題と双対問題の最適値が一致する(文献[^yabe] 定理5.8)ことより、目的関数を見比べると $(x^\*, v^\*)$ は相補性条件を満たすことが分かります。よって、KKT条件の充足が最適性の必要十分条件になります。
+です。Slater条件を満たすならば双対ギャップが0、つまり主問題と双対問題の最適値が一致する(文献[^yabe] 定理5.8)ことより、目的関数を見比べると $$(x^*, v^*)$$ は相補性条件を満たすことが分かります。よって、KKT条件の充足が最適性の必要十分条件になります。
 
-以上より、$x \in \mathbb{R}^n$ が最適解であることは、あるLagrange乗数 $v \in \mathbb{R}^{n-1}$ が存在して、以下の4条件を満たすことと同値です。
+以上より、$$x \in \mathbb{R}^n$$ が最適解であることは、あるLagrange乗数 $$v \in \mathbb{R}^{n-1}$$ が存在して、以下の4条件を満たすことと同値です。
 
 * **停留性**: 以下の条件を満たす:
 
@@ -632,10 +640,10 @@ $$
 \end{align*}
 $$
 
-* スラック変数に関する条件(**相補性条件**): $v_i g_i(x) = v_i (x_i - x_{i+1}) = 0$
-* **主問題の実行可能条件**: $g_i(x) = x_i - x_{i+1} \leq 0$
-* **双対問題の実行可能条件**: $v_i \geq 0$
-* (ただし、$i=1,\dots,n-1$)
+* スラック変数に関する条件(**相補性条件**): $$v_i g_i(x) = v_i (x_i - x_{i+1}) = 0$$
+* **主問題の実行可能条件**: $$g_i(x) = x_i - x_{i+1} \leq 0$$
+* **双対問題の実行可能条件**: $$v_i \geq 0$$
+* (ただし、$$i=1,\dots,n-1$$)
 
 つまり、これまでの議論をまとめると、**PAVAの出力とそのLagrange乗数が上記の4条件を満たすことをチェックすれば証明が完了する**、ということです。
 
@@ -655,20 +663,20 @@ $$
 
 具体的には、
 
-1. $g_i(x)=x_i - x_{i+1} = 0$ と等号を達成する (active) 不等式制約の集合 (active-set) を $J$ とする。
-2. 有効制約が $J$ という条件下で、KKT条件を満たす解 $(x, v)$ を求める (quasi-stationary pointと文献[^MathProg]では呼ぶ)。特に、今回は解が常に双対問題の実行可能条件を満たす(ここが `dual` の由来)。
+1. $$g_i(x)=x_i - x_{i+1} = 0$$ と等号を達成する (active) 不等式制約の集合 (active-set) を $$J$$ とする。
+2. 有効制約が $$J$$ という条件下で、KKT条件を満たす解 $$(x, v)$$ を求める (quasi-stationary pointと文献[^MathProg]では呼ぶ)。特に、今回は解が常に双対問題の実行可能条件を満たす(ここが `dual` の由来)。
 3. 解が主問題の実行可能条件 (primal) も満たすとき、双対ギャップが0なので、最適解が得られたと分かる。
-4. そうでない場合、$J$ を更新して、1.に戻る。
+4. そうでない場合、$$J$$ を更新して、1.に戻る。
 
-というのが、今回の有効制約法の流れです。なお、Lagrange乗数 $v$ は陽には計算しないことに注意してください。$x$ のみをアルゴリズム中では計算します。
+というのが、今回の有効制約法の流れです。なお、Lagrange乗数 $$v$$ は陽には計算しないことに注意してください。$$x$$ のみをアルゴリズム中では計算します。
 
 ### 証明
 
 では証明していきます。少し天下り的ですが、証明は3つのステップに分かれます。
 
-1. あるブロック $B$ に対応する部分問題の解 $(x, v)$ がどのようなものかを調べる。
-2. PAVAの各ステップで、有効制約 $J$ に対応する解 $(x, v)$ が、KKT条件に関する停留性・相補性条件・双対問題の実行可能条件を満たすことを示す。
-3. PAVAが停止したとき、有効制約 $J$ に対応する解が主問題の実行可能条件も満たすこと、つまりKKT条件を完全に満たし最適解であることを示す。
+1. あるブロック $$B$$ に対応する部分問題の解 $$(x, v)$$ がどのようなものかを調べる。
+2. PAVAの各ステップで、有効制約 $$J$$ に対応する解 $$(x, v)$$ が、KKT条件に関する停留性・相補性条件・双対問題の実行可能条件を満たすことを示す。
+3. PAVAが停止したとき、有効制約 $$J$$ に対応する解が主問題の実行可能条件も満たすこと、つまりKKT条件を完全に満たし最適解であることを示す。
 
 以下の具体例も参考にして下さい。
 
@@ -676,14 +684,14 @@ $$
 (初期解)
 
 ![p2](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/905155/0a8d8f3f-a85f-4d72-9b22-0b04ddb86b48.png)
-(有効制約 $J$ の更新。停留性などの3条件は各ステップで満たしている。)
+(有効制約 $$J$$ の更新。停留性などの3条件は各ステップで満たしている。)
 
 ![p3](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/905155/c45d97ca-66e2-4129-8fdd-76d2a88eb925.png)
 (PAVAが停止するとき、主問題の実行可能条件も満たしている。)
 
 #### 証明-1
 
-あるブロック $B$ に対応する部分問題の解を求めます(文献[^MathProg] Theorem 1)。ここでいうブロックとは、添字の連続部分列であり、$B = \lbrace p,p+1,\dots,q \rbrace$ だとします。つまり、$x_p = x_{p+1} = \dots = x_q$ が条件です。
+あるブロック $$B$$ に対応する部分問題の解を求めます(文献[^MathProg] Theorem 1)。ここでいうブロックとは、添字の連続部分列であり、$$B = \lbrace p,p+1,\dots,q \rbrace$$ だとします。つまり、$$x_p = x_{p+1} = \dots = x_q$$ が条件です。
 
 言い換えると、以下の問題を考えています。
 
@@ -693,7 +701,7 @@ $$
 \end{equation*}
 $$
 
-これは単なる二次式の最小化問題なので、最適解 $\bar{x}^*$ は
+これは単なる二次式の最小化問題なので、最適解 $$\bar{x}^*$$ は
 
 $$
 \begin{equation*}
@@ -701,9 +709,9 @@ $$
 \end{equation*}
 $$
 
-と求まります。これはブロック $B$ 内における $y$ の重み付き平均であり、[実装の節](#実装)を参照して頂ければ分かる通り、PAVAは正にこれをブロックのマージで求めています。以下ではこの値を $\mathrm{Av}(B)$ と表記します。
+と求まります。これはブロック $$B$$ 内における $$y$$ の重み付き平均であり、[実装の節](#実装)を参照して頂ければ分かる通り、PAVAは正にこれをブロックのマージで求めています。以下ではこの値を $$\mathrm{Av}(B)$$ と表記します。
 
-また、Lagrange乗数 $v$ はKKT条件の停留性より、
+また、Lagrange乗数 $$v$$ はKKT条件の停留性より、
 
 $$
 \begin{align*}
@@ -715,7 +723,7 @@ $$
 \end{align*}
 $$
 
-を満たします。ここで $x_p = x_{p+1} = \dots = x_q = \mathrm{Av}(B)$ を代入すると、
+を満たします。ここで $$x_p = x_{p+1} = \dots = x_q = \mathrm{Av}(B)$$ を代入すると、
 
 $$
 \begin{align*}
@@ -725,7 +733,7 @@ $$
 \end{align*}
 $$
 
-つまり、$B_{p,i}=\lbrace p,\dots,i \rbrace$, $B_{i+1,q}=\lbrace i+1,\dots,q \rbrace$ という記法のもと、
+つまり、$$B_{p,i}=\lbrace p,\dots,i \rbrace$$, $$B_{i+1,q}=\lbrace i+1,\dots,q \rbrace$$ という記法のもと、
 
 $$
 \begin{align*}
@@ -734,15 +742,15 @@ $$
 \end{align*}
 $$
 
-と各 $i \in \lbrace p,\dots,q \rbrace$ で一意に定まります。なお、上の2式目は $\mathrm{Av}(B)$ を代入する順序を逆向きにすると簡単に得られ、これは証明-2で必要な表式です。
+と各 $$i \in \lbrace p,\dots,q \rbrace$$ で一意に定まります。なお、上の2式目は $$\mathrm{Av}(B)$$ を代入する順序を逆向きにすると簡単に得られ、これは証明-2で必要な表式です。
 
-以上で、ブロック $B$ に対応する部分問題の解が求まりました。
+以上で、ブロック $$B$$ に対応する部分問題の解が求まりました。
 
 #### 証明-2
 
 KKT条件に関する3条件が PAVA の各ステップで満たされることを示します。
 
-まず、任意の有効制約 $J$ に対応する解を、各ブロック毎に[証明-1](#証明-1)で求めたものにセットし、かつこの時点で未定な $v_i$ を全て0にセットすることで定義します。例えば、先程の具体例で $J=\lbrace 1,3 \rbrace$ のとき、
+まず、任意の有効制約 $$J$$ に対応する解を、各ブロック毎に[証明-1](#証明-1)で求めたものにセットし、かつこの時点で未定な $$v_i$$ を全て0にセットすることで定義します。例えば、先程の具体例で $$J=\lbrace 1,3 \rbrace$$ のとき、
 
 $$
 \begin{gather*}
@@ -757,15 +765,15 @@ $$
 
 となります。
 
-すると、どのような $J$ であるかに関わらず、停留性はその定義より、また相補性条件 $v_i g_i(x) = 0$ もブロック内では $g_i(x)=0$ を、ブロックの境目および末尾の $i=n$ では $v_i = 0$ を満たすことより、それぞれの成立は明らかです。
+すると、どのような $$J$$ であるかに関わらず、停留性はその定義より、また相補性条件 $$v_i g_i(x) = 0$$ もブロック内では $$g_i(x)=0$$ を、ブロックの境目および末尾の $$i=n$$ では $$v_i = 0$$ を満たすことより、それぞれの成立は明らかです。
 
-よってあとは、PAVA の各ステップで陰に生成される有効制約 $J$ に対して、これが双対問題の実行可能条件 $v_i \geq 0$ も満たすこと(文献[^MathProg] Lemma 3)を示せば、3条件の成立が示せます。
+よってあとは、PAVA の各ステップで陰に生成される有効制約 $$J$$ に対して、これが双対問題の実行可能条件 $$v_i \geq 0$$ も満たすこと(文献[^MathProg] Lemma 3)を示せば、3条件の成立が示せます。
 
 ---
 
-まず、PAVA の初期解では、各 $y_i$ 毎にブロックになっていたので、$v_i=0$ が全ての $i$ に対して成立し、主張は自明です。
+まず、PAVA の初期解では、各 $$y_i$$ 毎にブロックになっていたので、$$v_i=0$$ が全ての $$i$$ に対して成立し、主張は自明です。
 
-次に、PAVA の各マージ過程に注目します。[実装](#実装)におけるマージでは、最後から2番目のブロック $B_2 = \lbrace p_2, \dots, q_2 \rbrace$ と最後のブロック $B_1 = \lbrace p_1, \dots, q_1 \rbrace$ をマージして新しいブロック $B$ を生成していました。このとき、マージを行う条件より、
+次に、PAVA の各マージ過程に注目します。[実装](#実装)におけるマージでは、最後から2番目のブロック $$B_2 = \lbrace p_2, \dots, q_2 \rbrace$$ と最後のブロック $$B_1 = \lbrace p_1, \dots, q_1 \rbrace$$ をマージして新しいブロック $$B$$ を生成していました。このとき、マージを行う条件より、
 
 $$
 \begin{equation*}
@@ -783,7 +791,7 @@ $$
 
 です。
 
-ここで、マージ前のLagrange乗数を $v_i$、マージ後のLagrange乗数を $v'_i$ とすると、[証明-1](#証明-1)より以下のそれぞれの場合について、$v'_i \geq 0$ が成立することが分かります。
+ここで、マージ前のLagrange乗数を $$v_i$$、マージ後のLagrange乗数を $$v'_i$$ とすると、[証明-1](#証明-1)より以下のそれぞれの場合について、$$v'_i \geq 0$$ が成立することが分かります。
 
 ##### 最後から2番目のブロック内について
 
@@ -801,7 +809,7 @@ $$
 \end{equation*}
 $$
 
-も、$\mathrm{Av}(B_2) \geq \mathrm{Av}(B)$ より成立します。
+も、$$\mathrm{Av}(B_2) \geq \mathrm{Av}(B)$$ より成立します。
 
 ##### 最後のブロック内について
 
@@ -819,11 +827,11 @@ $$
 \end{equation*}
 $$
 
-も、$\mathrm{Av}(B) \geq \mathrm{Av}(B_1)$ より成立します。
+も、$$\mathrm{Av}(B) \geq \mathrm{Av}(B_1)$$ より成立します。
 
 ##### 2つのブロックの境目について
 
-境目とはつまり $i=q_2$ であり、
+境目とはつまり $$i=q_2$$ であり、
 
 $$
 \begin{equation*}
@@ -831,9 +839,9 @@ $$
 \end{equation*}
 $$
 
-が、$\mathrm{Av}(B_2) \geq \mathrm{Av}(B)$ より成立します。
+が、$$\mathrm{Av}(B_2) \geq \mathrm{Av}(B)$$ より成立します。
 
-以上より、全ての場合で双対問題の実行可能条件 $v_i \geq 0$ が帰納的に成立することが分かります。
+以上より、全ての場合で双対問題の実行可能条件 $$v_i \geq 0$$ が帰納的に成立することが分かります。
 
 ---
 
@@ -875,7 +883,7 @@ Isotonic Regression が扱う最適化問題はかなりシンプルでしたが
 
 最後に、かなり個人的な事情となりますが、東京大学 大学院 情報理工学系研究科 数理情報学専攻の院試について触れます。
 
-その過去問では、Isotonic Regressionが出題されたことがあります。執筆現在では[こちら](https://www.i.u-tokyo.ac.jp/edu/course/mi/admission.shtml)で公開されている、2020年度の入試問題の大問5です。本記事の議論より、観測データ $y$ に要素を1つ追加するとどうなるかを部分的に問うた(1)は、その証明が可能です。また回帰問題を解けと求めている(2)は、PAVAを解答すれば良いと分かります。
+その過去問では、Isotonic Regressionが出題されたことがあります。執筆現在では[こちら](https://www.i.u-tokyo.ac.jp/edu/course/mi/admission.shtml)で公開されている、2020年度の入試問題の大問5です。本記事の議論より、観測データ $$y$$ に要素を1つ追加するとどうなるかを部分的に問うた(1)は、その証明が可能です。また回帰問題を解けと求めている(2)は、PAVAを解答すれば良いと分かります。
 
 しかし、この誘導は不親切で、ミスリーディングと言わざるを得ません。アルゴリズムの説明で述べた通り、1点を追加するという行為に対する最適解の変化はかなり複雑で、(1)の方針から(2)を解答するにはかなりのギャップが存在します。ブロックの考え方を用いた誘導にするのがせめて自然です。このような事情から、部分的な作問ミスか、あるいは捨て問であることが疑われます。
 

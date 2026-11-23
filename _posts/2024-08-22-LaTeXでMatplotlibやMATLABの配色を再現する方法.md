@@ -16,7 +16,7 @@ TikZで再現する方法などについて、本稿では述べます。
 
 ## 目次
 
-- [LaTeXでMatplotlibやMATLABの配色を再現する方法](#latexでmatplotlibやmatlabの配色を再現する方法)
+- [LaTeXでMatplotlibやMATLABの配色を再現する方法](#article-title)
   - [目次](#目次)
   - [LaTeXでの定義方法](#latexでの定義方法)
   - [色の取得方法](#色の取得方法)
@@ -119,7 +119,9 @@ tab10のカラーコードは以下の通りです。
 
 その一部を使いたい時は、例えば以下のようなコードが有効かも知れません。
 
-<details><summary>Python Code</summary>
+<details markdown="1">
+
+<summary markdown="span">Python Code</summary>
 
 ```python
 import matplotlib
@@ -184,7 +186,9 @@ pltの`jet`は`LinearSegmentedColormap`で[実装](https://github.com/matplotlib
 その為、比較的短いコードで定義することができます。ビジュアライザなどをRustやJavaScripts等の他言語で実装する際にも参考になるかと思います。
 以下に本質的に等価なコードを示します。
 
-<details><summary>Python Code</summary>
+<details markdown="1">
+
+<summary markdown="span">Python Code</summary>
 
 ```python
 import numpy as np
@@ -259,7 +263,9 @@ if __name__ == "__main__":
 
 ![test.png](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/905155/8a9d4527-3d71-26c3-1a51-d19ef97fa695.png)
 
-<details><summary>LaTeX Code</summary>
+<details markdown="1">
+
+<summary markdown="span">LaTeX Code</summary>
 
 ```latex
 \documentclass[tikz,dvipdfmx,dvipsnames]{standalone}

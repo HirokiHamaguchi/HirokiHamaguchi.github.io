@@ -242,13 +242,158 @@ def _apply_liquid_error_fixes(content: str) -> str:
     return content
 
 
-def _transform_qiita_markdown(content: str) -> str:
+def _transform_qiita_markdown(content: str, title: str = "") -> str:
     transformed = _convert_qiita_images(content)
     transformed = _convert_qiita_math_fences(transformed)
     transformed = _convert_qiita_notes(transformed)
+    transformed = _map_qiita_prose(transformed, _convert_qiita_html_blocks)
+    transformed = _map_qiita_prose(transformed, _convert_qiita_inline_math)
+    transformed = _map_qiita_prose(
+        transformed, lambda text: _convert_qiita_heading_links(text, title)
+    )
     transformed = _apply_liquid_error_fixes(transformed)
     transformed = replace_standalone_markdown_urls_with_link_cards(transformed)
     return transformed
+
+
+def _convert_qiita_heading_links(content: str, title: str) -> str:
+    # The title lives in the layout, so its TOC entry cannot use a body heading ID.
+    if title:
+        content = re.sub(
+            r"\[([^\]\n]+)\]\(#[^)\n]+\)",
+            lambda m: f"[{m[1]}](#article-title)" if m[1] == title else m[0],
+            content,
+        )
+    # Smart typography turns -- into an en dash before automatic IDs are made.
+    # Explicit IDs retain the fragment identifiers used by these existing links.
+    return re.sub(
+        r"^(#{1,6} )(Fenchel--(?:Young Inequality|Moreau Theorem))[ \t]*$",
+        lambda m: f"{m[1]}{m[2]} {{#{m[2].lower().replace(' ', '-')}}}",
+        content,
+        flags=re.MULTILINE,
+    )
+
+
+def _map_qiita_prose(content: str, transform: Callable[[str], str]) -> str:
+    """Apply a conversion outside fenced, indented and inline code examples."""
+    result: list[str] = []
+    prose: list[str] = []
+    fence = ""
+    math_block = False
+
+    def flush() -> None:
+        text = "".join(prose)
+        # Splitting retains the delimiters, so code examples are copied verbatim.
+        parts = re.split(r"(`+)(?!`)", text)
+        position = 0
+        while position < len(parts):
+            result.append(transform(parts[position]))
+            position += 1
+            if position >= len(parts):
+                break
+            marker = parts[position]
+            closing = next(
+                (i for i in range(position + 2, len(parts), 2) if parts[i] == marker),
+                None,
+            )
+            if closing is None:
+                result.append(marker)
+                position += 1
+            else:
+                result.append("".join(parts[position : closing + 1]))
+                position = closing + 1
+        prose.clear()
+
+    for line in content.splitlines(keepends=True):
+        match = _IMAGE_FENCE_PATTERN.fullmatch(line.rstrip("\r\n"))
+        if match is not None:
+            flush()
+            marker, suffix = match.groups()
+            if not fence:
+                fence = marker
+            elif marker[0] == fence[0] and len(marker) >= len(fence) and not suffix.strip():
+                fence = ""
+            result.append(line)
+        elif fence:
+            flush()
+            result.append(line)
+        elif re.fullmatch(r"(?:[ \t]*>[ \t]?)*[ \t]*\$\$[ \t]*", line.rstrip("\r\n")):
+            flush()
+            math_block = not math_block
+            result.append(line)
+        elif math_block:
+            result.append(line)
+        elif line.startswith(("    ", "\t")):
+            flush()
+            result.append(line)
+        else:
+            prose.append(line)
+    flush()
+    return "".join(result)
+
+
+def _convert_qiita_inline_math(content: str) -> str:
+    """Let kramdown protect TeX before Markdown can consume its punctuation."""
+    # kramdown's native inline math uses $$, unlike Qiita's single dollars.
+    # https://kramdown.gettalong.org/syntax.html#math-blocks
+    pattern = re.compile(
+        r'(?P<display>\$\$.*?\$\$)|(?P<html><[^>\n]+>)'
+        r'|(?P<inline>(?<![\\$])\$(?!\$)(?:\\.|[^$\\\n])+?(?<!\\)\$)',
+        re.DOTALL,
+    )
+
+    def convert(match: re.Match[str]) -> str:
+        if match.group("inline") is None:
+            return match.group(0)
+        math = match.group(0)[1:-1]
+        # Table parsing precedes inline math. Equivalent TeX commands prevent
+        # literal pipes from splitting a formula into separate table cells.
+        math = math.replace(r"\|", r"\Vert ").replace("|", r"\vert ")
+        # Qiita authors escape Markdown stars even inside TeX (e.g. f^\*).
+        math = math.replace(r"\*", "*")
+        result = f"$${math}$$"
+        prefix = content[: match.start()].rsplit("\n", 1)[-1]
+        suffix = content[match.end() :].split("\n", 1)[0]
+        # Only a formula-only line needs a span to prevent block-math parsing.
+        if (
+            re.fullmatch(r"(?:[ \t]*>[ \t]?)*[ \t]*(?:[-+*] |\d+[.)] )?", prefix)
+            and not suffix.strip()
+        ):
+            return f"<span>{result}</span>"
+        return result
+
+    return pattern.sub(convert, content)
+
+
+def _convert_qiita_html_blocks(content: str) -> str:
+    """Keep embedded HTML intact and give collapsible bodies block boundaries."""
+    # HTML bodies need explicit parsing modes when parse_block_html is enabled.
+    # https://kramdown.gettalong.org/syntax.html#html-blocks
+    original = content
+    content = re.sub(
+        r'(<blockquote\b[^>]*\bclass="twitter-tweet"[^>]*)(>.*?</blockquote>)',
+        lambda m: f'\n\n{m[1]} markdown="0"{m[2]}\n\n',
+        content,
+        flags=re.DOTALL,
+    )
+    content = re.sub(r"[ \t]*<details>[ \t]*", '\n\n<details markdown="1">\n\n', content)
+    content = re.sub(r"[ \t]*</details>[ \t]*", "\n\n</details>\n\n", content)
+    content = re.sub(
+        r"[ \t]*<summary>(.*?)</summary>[ \t]*",
+        lambda m: f'\n\n<summary markdown="span">{m[1]}</summary>\n\n',
+        content,
+        flags=re.DOTALL,
+    )
+    # Some exports put a div directly after summary; its contents are Markdown.
+    content = content.replace("<div>", '\n\n<div markdown="1">\n\n')
+    content = content.replace("</div>", "\n\n</div>\n\n")
+    if content != original:
+        content = re.sub(r"\n[ \t]*\n(?:[ \t]*\n)+", "\n\n", content)
+        # A preceding protected code fence already contributes its final newline.
+        if content.startswith("\n\n") and original.startswith("\n") and not original.startswith("\n\n"):
+            content = content[1:]
+    # Repair only the malformed nested URL form, without touching valid links.
+    return re.sub(r"\]\(\((https?://[^\s()]+)\)\)", r"](\1)", content)
 
 
 def _extract_thumbnail_url(rendered_body: str) -> str:
@@ -352,7 +497,7 @@ def qiita(dirname: str, html_escape: Callable[[str], str]):
         if len(matching_folders) == 1:
             qiita_md_path = matching_folders[0] / "Qiita.md"
             with open(qiita_md_path, "r", encoding="utf-8") as f:
-                md += "\n" + _transform_qiita_markdown(f.read())
+                md += "\n" + _transform_qiita_markdown(f.read(), title)
         elif len(matching_folders) == 0:
             md += "\n\n" + "[Link to Qiita](" + jsonStr[num]["url"] + ")" + "\n"
         else:

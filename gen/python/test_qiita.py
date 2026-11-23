@@ -1,6 +1,11 @@
 import unittest
 
-from .qiita import _convert_qiita_images, _convert_qiita_math_fences, _convert_qiita_notes
+from .qiita import (
+    _convert_qiita_images,
+    _convert_qiita_math_fences,
+    _convert_qiita_notes,
+    _transform_qiita_markdown,
+)
 
 
 class ConvertQiitaMathFencesTest(unittest.TestCase):
@@ -80,6 +85,61 @@ class ConvertQiitaNotesTest(unittest.TestCase):
         for source in (":::note\nunfinished\n", ":::note unknown\ntext\n:::\n"):
             with self.subTest(source=source):
                 self.assertEqual(_convert_qiita_notes(source), source)
+
+
+class TransformQiitaMarkdownTest(unittest.TestCase):
+    def test_math_survives_markdown_punctuation(self):
+        source = r"$|z|>1$, $U_1 \sim \chi^2_{d_1}$, $\begin{bmatrix}x\\-1\end{bmatrix}$"
+        result = _transform_qiita_markdown(source)
+        self.assertIn(r"$$\vert z\vert >1$$", result)
+        self.assertIn(r"$$U_1 \sim \chi^2_{d_1}$$", result)
+        self.assertIn(r"$$\begin{bmatrix}x\\-1\end{bmatrix}$$", result)
+
+    def test_preserves_math_and_html_code_examples(self):
+        for source in (
+            '`$|z|$ <details><summary>example</summary></details>`',
+            '``$x$ ` <details>``',
+            '```html\n<details><summary>$x$</summary></details>\n```\n',
+            '    <summary>$x$</summary>\n',
+            '> ```text\n> $|z|$\n> ```\n',
+        ):
+            with self.subTest(source=source):
+                self.assertEqual(_transform_qiita_markdown(source), source)
+
+    def test_explicit_html_parsing_modes(self):
+        source = (
+            '<details> <summary>**Title**</summary><div>\n\nbody\n\n</div></details>\n\n'
+            '<blockquote class="twitter-tweet"><p>tweet</p>author</blockquote>\n\nafter'
+        )
+        result = _transform_qiita_markdown(source)
+        self.assertIn('<summary markdown="span">**Title**</summary>', result)
+        self.assertIn('<details markdown="1">', result)
+        self.assertIn('<blockquote class="twitter-tweet" markdown="0">', result)
+        self.assertIn('\n\n</details>\n\n', result)
+
+    def test_indented_display_math_does_not_swallow_following_inline_math(self):
+        source = "```math\n    x=1\n```\n\n$|z|>1$\n\n```math\n    y=2\n```\n"
+        result = _transform_qiita_markdown(source)
+        self.assertIn("$$\n    x=1\n$$", result)
+        self.assertIn(r"<span>$$\vert z\vert >1$$</span>", result)
+        self.assertIn("$$\n    y=2\n$$", result)
+
+    def test_repairs_nested_url_parentheses(self):
+        self.assertEqual(
+            _transform_qiita_markdown('[Moreau]((https://example.com/path))'),
+            '[Moreau](https://example.com/path)',
+        )
+
+    def test_heading_links_keep_their_targets(self):
+        source = (
+            '[Article title](#article-title-from-qiita)\n\n'
+            '### Fenchel--Young Inequality\n\n'
+            '[reference](#fenchel--young-inequality)\n'
+        )
+        result = _transform_qiita_markdown(source, 'Article title')
+        self.assertIn('[Article title](#article-title)', result)
+        self.assertIn('### Fenchel--Young Inequality {#fenchel--young-inequality}', result)
+        self.assertIn('[reference](#fenchel--young-inequality)', result)
 
 
 if __name__ == "__main__":

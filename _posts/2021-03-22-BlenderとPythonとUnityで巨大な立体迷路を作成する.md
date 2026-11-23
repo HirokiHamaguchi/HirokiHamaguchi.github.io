@@ -137,7 +137,11 @@ infとは無限大、つまり到達不可能であることを示していま�
 
 二つに分けています。どちらもそこそこ長いです。
 
-<details><summary>最終的に使用したコード全文</summary><div>
+<details markdown="1">
+
+<summary markdown="span">最終的に使用したコード全文</summary>
+
+<div markdown="1">
 
 一応注意書きですが、このコードをそのまま実行してもエラーしか出ません。理由は三つあり、一つ目がパス名(偽名入れてますし、私の場合のパス名です)、二つ目がimport scipy(理由はおまけに)、そして三つ目がコレクションの存在を前提としていることです。具体的に言うとScene Collection直下のDONT DELETEという名前のコレクション、そしてそれに属するBRIDGE,DIAGONAL STAIRS,SLOPE,STAIRS,TREASURE CHESTという五つのオブジェクトの存在が前提です。またデバッグに用いたprint文なども、消すべきかもしれませんが作業の上ではかなり本質な要素だったのであえてそのままにしています。そしてbpyはBlenderをscriptから操作する上でのAPIとなっています。これらの点を頭に入れながらお読み下さい。
 
@@ -496,9 +500,15 @@ if isfinal: #これを実行するとBlocksの回転がblender上ではおかし
 
 以上、"最終的に使用したコード全文"のプルダウンでした。
 
-</div></details>
+</div>
 
-<details><summary>おまけ(Blenderを使っている人向け) </summary><div>
+</details>
+
+<details markdown="1">
+
+<summary markdown="span">おまけ(Blenderを使っている人向け) </summary>
+
+<div markdown="1">
 
 #### おまけ その1
 
@@ -552,7 +562,9 @@ for _ in range(6):
 
 以上、"おまけ(Blenderを使っている人向け)"のプルダウンでした。
 
-</div></details>
+</div>
+
+</details>
 
 ## Step3 Unity上でゲームを完成させる
 
@@ -580,7 +592,11 @@ for _ in range(6):
 
 ここまで書くと、「なるほど、で何が凄いの?」と思われる方も多いかも知れません。世間一般的にMatCapの長所は**時間計算量も空間計算量もどちらも非常に小さい**ということが言われています。なにせ光線の計算も何もせずに、ほぼ面の法線だけで色を決めているので、どの角度の面にどの色を振るかを決める写真一枚だけでほぼ計算は完結しています。しかも画像の数だけ結果が変わるので千変万化です。そして今回の場合では**一切のライトなし**にそれらしい絵が完成するというのも長所になります。あそこにもライトを設置してこちらにもライトを設置して……、とすると色々大変なことも多いのですが、その手間も省けるのは魅力的です。MatCapはメジャーな、しかもかなり古い技術ですが、それでもやはり凄いなとしみじみ感心します。CGに興味のあまりないプログラマの方にも、MatCapの良さが伝われば。
 
-<details><summary>おまけ</summary><div>
+<details markdown="1">
+
+<summary markdown="span">おまけ</summary>
+
+<div markdown="1">
 
 #### おまけ その5
 
@@ -694,7 +710,9 @@ public class Maze_game_manager : MonoBehaviour
 
 以上"おまけ"のプルダウンでした。
 
-</div></details>
+</div>
+
+</details>
 
 ## 最後に
 

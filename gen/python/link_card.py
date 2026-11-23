@@ -1,5 +1,5 @@
 import re
-from html import escape
+from html import escape, unescape
 from urllib.parse import quote
 
 _STANDALONE_MARKDOWN_URL_RE = re.compile(
@@ -53,14 +53,15 @@ def replace_standalone_markdown_urls_with_link_cards(content: str) -> str:
 
 def replace_standalone_html_urls_with_link_cards(content: str) -> str:
     def replace_link(match: re.Match[str]) -> str:
-        href = match.group("href")
-        text = match.group("text")
+        # HTML attribute/text values must be decoded once before URL encoding.
+        href = unescape(match.group("href"))
+        text = unescape(match.group("text"))
         if href != text:
             return match.group(0)
         return make_link_card_embed(href)
 
     content = _LINK_HTML_URL_PARAGRAPH_RE.sub(replace_link, content)
     return _PLAIN_HTML_URL_PARAGRAPH_RE.sub(
-        lambda match: make_link_card_embed(match.group("url")),
+        lambda match: make_link_card_embed(unescape(match.group("url"))),
         content,
     )

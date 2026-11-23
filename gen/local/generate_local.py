@@ -14,6 +14,7 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 from gen.python.link_card import replace_standalone_html_urls_with_link_cards
+from gen.python.note import convert_note_inline_math
 
 os.chdir(Path(__file__).parent)
 assert os.getcwd().endswith("local")
@@ -89,6 +90,7 @@ for xml_path in xml_files:  # xml_files は既存の変数を使用
         # <img src="/assets/ を <img src="assets/ に置換
         content = content.replace('<img src="/assets/', '<img src="/diary/assets/')
         content = replace_standalone_html_urls_with_link_cards(content)
+        content = convert_note_inline_math(content)
 
         html_content = f"""---
 title: '{html.escape(title)}'

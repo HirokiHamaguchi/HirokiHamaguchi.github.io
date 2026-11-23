@@ -16,7 +16,7 @@ JavaScript / TypeScript にまつわる豆知識を、10 個ほど集めてみ�
 
 それでは、以下が目次です。
 
-- [JavaScript / TypeScript の豆知識 10 選](#javascript--typescript-の豆知識-10-選)
+- [JavaScript / TypeScript の豆知識 10 選](#article-title)
   - [初めに](#初めに)
   - [1.Nullish と Falsy](#1nullish-と-falsy)
     - [関連参考資料\_1](#関連参考資料_1)
@@ -44,7 +44,7 @@ JavaScript / TypeScript にまつわる豆知識を、10 個ほど集めてみ�
 
 最初に、`null`や`undefined`を扱う時に少し便利になる演算子を取り上げます。
 
-基本的には数値型を、しかし例外的に `undefined` を返すような関数 $f(x)$ を考えてみます。なんでも良いのですが、以下を具体例とします。
+基本的には数値型を、しかし例外的に `undefined` を返すような関数 $$f(x)$$ を考えてみます。なんでも良いのですが、以下を具体例とします。
 
 ```TypeScript:Nullish.ts
 function f(x: number): number | undefined {
@@ -194,7 +194,9 @@ tsconfig の"compilerOptions"は`"strict": true`としただけでは、最も�
 
 (出典: Microsoft. "Compiler Options". TypeScript. 2022 年 12 月 20 日. https://www.typescriptlang.org/ja/tsconfig#compilerOptions, (最終閲覧日: 2023 年 1 月 10 日)(抜粋・翻訳は筆者による))
 
-<details><summary>コピペ用</summary>
+<details markdown="1">
+
+<summary markdown="span">コピペ用</summary>
 
 ```json
 {
@@ -426,7 +428,9 @@ elem.replaceChildren();
 
 この点について、少し気になったので実際に簡易的な計測をしました。
 
-<details><summary>計測手法の詳細</summary>
+<details markdown="1">
+
+<summary markdown="span">計測手法の詳細</summary>
 
 まず、下図のように合計大体 1000 行程のダミー要素を生成して、それを消去するということを繰り返します。
 
@@ -689,7 +693,9 @@ function dfs(adj: number[][], ans: XY[], v: number, xy: XY) {
 
 なお、以下にいくつかの補足を載せておきます。
 
-<details><summary>補足</summary>
+<details markdown="1">
+
+<summary markdown="span">補足</summary>
 
 まず、「数値型の参照渡し(**のようなこと**)」と先程書きましたが、お察しの通り、これはあまり正確な言い方ではありません。
 
@@ -999,7 +1005,9 @@ TypeScript 限定の話ではありますが、型の操作に関するお話で
 
 `style="display:none"`と設定した element 内の文字列は、一方では含まれて他方では含まれません。どちらがどちらか分かりますでしょうか?
 
-<details><summary>答え</summary>
+<details markdown="1">
+
+<summary markdown="span">答え</summary>
 
 答えは、
 

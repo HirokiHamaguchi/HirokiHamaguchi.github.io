@@ -33,11 +33,11 @@ sachiko15さんという方が、[モデリング文化祭](https://www.youtube.
 
 （Wikiより引用, パブリック・ドメイン, [link](https://commons.wikimedia.org/w/index.php?curid=21943)）
 
-この図は数式 $z=x^2-y^2$ で表されます。
+この図は数式 $$z=x^2-y^2$$ で表されます。
 
-$z=f(x,y)$ の形式で表される二次曲面は、クロスタームを含まない時、楕円放物面、双曲放物面に大別されます。上の図は双曲放物面です。
+$$z=f(x,y)$$ の形式で表される二次曲面は、クロスタームを含まない時、楕円放物面、双曲放物面に大別されます。上の図は双曲放物面です。
 
-偏微分から分かることとして、$x^2$ の項と $y^2$ の項が同符号ならば楕円放物面(つまり鞍点なし)、異符号なら双曲放物面(つまり鞍点あり)となります。
+偏微分から分かることとして、$$x^2$$ の項と $$y^2$$ の項が同符号ならば楕円放物面(つまり鞍点なし)、異符号なら双曲放物面(つまり鞍点あり)となります。
 
 今回はこれらをポテトチップスに見立てて、鞍点を持つ曲面を利用しました。
 
@@ -46,7 +46,7 @@ $z=f(x,y)$ の形式で表される二次曲面は、クロスタームを含ま
 上記で述べた数式を実際に3DCGで表現する為に、今回はPythonを利用します。
 
 Blenderの拡張機能であるaddonには、Add Mesh Extra Objectsというものが存在し、それのZ Math Surface([参考](https://github.com/sobotka/blender-addons/blob/master/add_mesh_extra_objects/add_mesh_3d_function_surface.py
-))という機能は、先程のような $z=f(x,y)$ という数式をポリゴンに変換してくれます。
+))という機能は、先程のような $$z=f(x,y)$$ という数式をポリゴンに変換してくれます。
 
 ![blenderAddon](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/905155/e136e859-97c8-efc9-15d7-7c490c329003.jpeg)
 
@@ -280,7 +280,7 @@ Geometry Nodeは主にBlender3.0から追加された新機能で、これまで
 
 ![image.png](https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/905155/1b5d0ec3-b8ad-5912-31e0-eb1b3d3a550f.png)
 
-基本的にはこの[StackExchangeの記事](https://blender.stackexchange.com/questions/248789/using-geometry-nodes-to-create-and-plot-equations-functions)と同じことをしているだけですが、$z=x^2-y^2$ という操作が、Mesh Primitivesの<font color="LimeGreen">Grid</font>、そしてVectorの<font color="DeepSkyBlue">Separate XYZ</font>と<font color="DeepSkyBlue">Combine XYZ</font>によって実現可能です。
+基本的にはこの[StackExchangeの記事](https://blender.stackexchange.com/questions/248789/using-geometry-nodes-to-create-and-plot-equations-functions)と同じことをしているだけですが、$$z=x^2-y^2$$ という操作が、Mesh Primitivesの<font color="LimeGreen">Grid</font>、そしてVectorの<font color="DeepSkyBlue">Separate XYZ</font>と<font color="DeepSkyBlue">Combine XYZ</font>によって実現可能です。
 
 具体的には先述のコードの、この部分に対応しています。係数は都合上少し変えています。
 
