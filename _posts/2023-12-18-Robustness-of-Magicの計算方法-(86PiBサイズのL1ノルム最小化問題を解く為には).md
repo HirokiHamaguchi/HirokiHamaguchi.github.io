@@ -419,12 +419,12 @@ NTT DATAによる列生成法の説明ページから、以下を引用します
 
 まずはその定理をご紹介します。
 
-:::note info
+<aside class="qiita-note qiita-note--info" markdown="1">
 **定理**
 
 $n$量子ビットの純粋スタビライザー状態の集合$\mathcal{S}_n$から、独立に2つの状態$\sigma_1, \sigma_2$を一様サンプリングする。
 この時、$\langle \sigma_1 | \sigma_2 \rangle$という確率変数の期待値は1となる。
-:::
+</aside>
 
 これだけ見ても何の話だか分かったものではありませんが、一度詳細は後回しにして、まずはこの定理が成り立つことを証明します。
 
@@ -532,7 +532,7 @@ if __name__ == "__main__":
 
 || open|closed|
 |:--:|:---:|:---:|
-|画面|<img width=100% src="https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/905155/02629993-fcaa-6911-cd80-a06d4051613c.png" alt="open"> | <img width=100% src="https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/905155/a93316b8-54d8-55b5-ecea-d1403f055df1.png" alt="closed">|
+|画面|<img width="100%" src="https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/905155/02629993-fcaa-6911-cd80-a06d4051613c.png" alt="open"> | <img width="100%" src="https://qiita-image-store.s3.ap-northeast-1.amazonaws.com/0/905155/a93316b8-54d8-55b5-ecea-d1403f055df1.png" alt="closed">|
 |実行時間| 8秒前後 | 4秒前後 |
 
 実際のバグでは、上の結果とは逆に画面を開いている時の方が実行が速く、バグの特定にはかなり苦労しました。

@@ -19,6 +19,100 @@ _MATH_FENCE_START_PATTERN = re.compile(
 _FENCE_END_PATTERN = re.compile(
     r"^(?P<prefix>(?:[ \t]*>[ \t]?)*[ \t]*)(?P<fence>`{3,})[ \t]*(?P<newline>\r?\n?)$"
 )
+_CODE_FENCE_PATTERN = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
+_NOTE_START_PATTERN = re.compile(r"^:::note(?:[ \t]+(info|warn|alert))?[ \t]*$")
+_IMAGE_FENCE_PATTERN = re.compile(r"^(?:[ \t]*>[ \t]?)*[ \t]*(`{3,}|~{3,})(.*)$")
+_IMAGE_OR_CODE_PATTERN = re.compile(
+    r"(?P<code>(?P<ticks>`+)(?!`).*?(?<!`)(?P=ticks)(?!`))"
+    r'''|(?P<img><img\b(?:[^<>"']|"[^"]*"|'[^']*')*>)''',
+    re.IGNORECASE,
+)
+
+
+def _convert_qiita_images(content: str) -> str:
+    """Quote image dimensions in tables and blockquotes without changing examples."""
+    def quote_dimension(match: re.Match[str]) -> str:
+        name, value = match.groups()
+        if name.lower() in {"width", "height"} and not value.startswith(('"', "'")):
+            return f'{name}="{value}"'
+        return match.group(0)
+
+    def normalize_image(match: re.Match[str]) -> str:
+        if match.group("code") is not None:
+            return match.group(0)
+        # kramdown rejects unquoted percentage dimensions such as width=100%.
+        # https://kramdown.gettalong.org/syntax.html#html-spans
+        return _IMG_ATTR_PATTERN.sub(quote_dimension, match.group(0))
+
+    result: list[str] = []
+    code_fence = ""
+    for line in content.splitlines(keepends=True):
+        fence = _IMAGE_FENCE_PATTERN.fullmatch(line.rstrip("\r\n"))
+        if fence is not None:
+            marker, suffix = fence.groups()
+            if not code_fence:
+                code_fence = marker
+            elif (
+                marker[0] == code_fence[0]
+                and len(marker) >= len(code_fence)
+                and not suffix.strip()
+            ):
+                code_fence = ""
+            result.append(line)
+        elif code_fence or line.startswith(("    ", "\t")):
+            result.append(line)
+        else:
+            normalized = _IMAGE_OR_CODE_PATTERN.sub(normalize_image, line)
+            result.append(_convert_img_line_to_markdown_if_needed(normalized))
+    return "".join(result)
+
+
+def _convert_qiita_notes(content: str) -> str:
+    """Render top-level Qiita notes while preserving Markdown inside them."""
+    # Qiita's note syntax: https://qiita.com/Qiita/items/c686397e4a0f4f11683d
+    lines = content.splitlines(keepends=True)
+    result: list[str] = []
+    note_lines: list[str] | None = None
+    note_kind = "info"
+    code_fence = ""
+
+    for line in lines:
+        stripped = line.rstrip("\r\n")
+        fence = _CODE_FENCE_PATTERN.fullmatch(stripped)
+        if fence is not None:
+            marker, suffix = fence.groups()
+            if not code_fence:
+                code_fence = marker
+            elif (
+                marker[0] == code_fence[0]
+                and len(marker) >= len(code_fence)
+                and not suffix.strip()
+            ):
+                code_fence = ""
+            (result if note_lines is None else note_lines).append(line)
+            continue
+
+        start = _NOTE_START_PATTERN.fullmatch(stripped) if not code_fence else None
+        if note_lines is None and start is not None:
+            note_lines = [line]
+            note_kind = start.group(1) or "info"
+        elif note_lines is not None and not code_fence and stripped.strip() == ":::":
+            # Explicit Markdown parsing keeps links, emphasis and formulas in the box.
+            if result and result[-1].strip():
+                result.append("\n")
+            result.append(
+                f'<aside class="qiita-note qiita-note--{note_kind}" markdown="1">\n'
+            )
+            result.extend(note_lines[1:])
+            result.append("</aside>\n")
+            note_lines = None
+        else:
+            (result if note_lines is None else note_lines).append(line)
+
+    # An unclosed note must not swallow the remainder of an article.
+    if note_lines is not None:
+        result.extend(note_lines)
+    return "".join(result)
 
 
 def _parse_img_attributes(line: str) -> dict[str, str]:
@@ -149,11 +243,9 @@ def _apply_liquid_error_fixes(content: str) -> str:
 
 
 def _transform_qiita_markdown(content: str) -> str:
-    transformed = "".join(
-        _convert_img_line_to_markdown_if_needed(line)
-        for line in content.splitlines(keepends=True)
-    )
+    transformed = _convert_qiita_images(content)
     transformed = _convert_qiita_math_fences(transformed)
+    transformed = _convert_qiita_notes(transformed)
     transformed = _apply_liquid_error_fixes(transformed)
     transformed = replace_standalone_markdown_urls_with_link_cards(transformed)
     return transformed

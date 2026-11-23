@@ -161,11 +161,11 @@ Nullish とも Falsy とも、上手に仲良く付き合っていきたいも�
 
 ## 2. tsconfig の便利な設定
 
-:::note info
+<aside class="qiita-note qiita-note--info" markdown="1">
 
 この節だけは TypeScript 固有の話を書きます。
 
-:::
+</aside>
 
 tsconfig の"compilerOptions"は`"strict": true`としただけでは、最も多くの警告やエラーを出力する訳ではない、ということはご存じの方も多いかと思われます。
 
@@ -260,7 +260,7 @@ tsconfig の"compilerOptions"は`"strict": true`としただけでは、最も�
 
 <iframe class="link-card" src="https://hatenablog-parts.com/embed?url=https%3A%2F%2Fgithub.com%2Fsverweij%2Fdependency-cruiser" title="link card: https://github.com/sverweij/dependency-cruiser" style="width:100%;height:155px;border:0;display:block;margin:1em 0;" loading="lazy"></iframe>
 
-> <img width=100% src="https://raw.githubusercontent.com/sverweij/dependency-cruiser/master/doc/assets/sample-dot-output.png" alt="sampleDotOutput">
+> <img width="100%" src="https://raw.githubusercontent.com/sverweij/dependency-cruiser/master/doc/assets/sample-dot-output.png" alt="sampleDotOutput">
 > これは、JavaScript、TypeScript、LiveScript、そして、CoffeeScript によるプロジェクトの依存関係を調べた上で、
 >
 > - (あなた自身が定めた)ルールに沿うかどうか検証します

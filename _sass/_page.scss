@@ -41,6 +41,54 @@
 
   pre { overflow-x: auto; overflow-wrap: normal; }
 
+  .table-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  // Keep long MathJax 3 equations scrollable without widening the whole page.
+  mjx-container[jax="CHTML"][display="true"] {
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25em 0;
+  }
+
+  mjx-container.math-overflow {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    vertical-align: middle;
+    padding: 0.25em 0;
+  }
+
+  // Clipping alone still lets the hidden MathML enlarge the scrollable page.
+  mjx-container > mjx-assistive-mml {
+    width: 1px !important;
+    height: 1px !important;
+  }
+
+  .qiita-note {
+    margin: 1.5em 0;
+    padding: 1em;
+    border-left: 0.25em solid #32749b;
+    background-color: #eef6fb;
+
+    > :first-child { margin-top: 0; }
+    > :last-child { margin-bottom: 0; }
+
+    &--warn {
+      border-left-color: #946b16;
+      background-color: #fff8df;
+    }
+
+    &--alert {
+      border-left-color: #ad4141;
+      background-color: #fff0f0;
+    }
+  }
+
   h2 {
     padding-bottom: 0.5em;
     border-bottom: 1px solid $border-color;
