@@ -1,5 +1,22 @@
 [
   {
+    "pub_date": "2026-12-19",
+    "title": "The $Ω(ε^{-2})$ Complexity Barrier for Nonconvex Constrained Optimization despite Higher-Order Smoothness",
+    "authors": [
+      "Hiroki Hamaguchi",
+      "Naoki Marumo",
+      "Akiko Takeda"
+    ],
+    "venue": "arXiv",
+    "category": "preprint",
+    "excerpt": {
+      "ja": "高階の滑らかさを仮定した非凸制約付き最適化におけるオラクル計算量の下界",
+      "en": "Oracle complexity lower bounds for nonconvex constrained optimization under higher-order smoothness assumptions"
+    },
+    "url_slug": "Complexity-Barrier-for-Nonconvex-Constrained-Optimization-despite-Higher-Order-Smoothness",
+    "paper_url": "https://arxiv.org/abs/2612.32206"
+  },
+  {
     "pub_date": "2026-07-29",
     "title": "Adaptive Gradient-Based Methods for a Broader Class of Optimization Problems under Performative Prediction",
     "authors": [

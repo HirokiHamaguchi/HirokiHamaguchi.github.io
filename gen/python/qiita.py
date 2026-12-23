@@ -419,19 +419,21 @@ def _download_image(url: str):
 
 
 def _ensure_webp_thumbnail(thumbnail_url: str, webp_path: Path) -> bool:
-    if webp_path.exists():
-        return True
-
+    # An article can replace its image without changing the date or image URL.
     image = _download_image(thumbnail_url)
     if image is None:
-        return False
+        return webp_path.exists()
 
     try:
-        image.save(webp_path, "WEBP", quality=85)
+        buffer = BytesIO()
+        image.save(buffer, "WEBP", quality=85)
+        data = buffer.getvalue()
+        if not webp_path.exists() or webp_path.read_bytes() != data:
+            webp_path.write_bytes(data)
         return True
-    except Exception as e:
+    except (OSError, ValueError) as e:
         print(f"[WARN] Failed to save webp: {webp_path} ({e})")
-        return False
+        return webp_path.exists()
 
 
 def qiita(dirname: str, html_escape: Callable[[str], str]):
@@ -471,9 +473,7 @@ def qiita(dirname: str, html_escape: Callable[[str], str]):
         webp_rel_path = "/images/thumbnails/" + webp_filename
 
         thumbnail = ""
-        if thumbnail_url:
-            # ここで、thumbnailが実際に存在するか判定、存在済みならcontinue
-            _ensure_webp_thumbnail(thumbnail_url, webp_path)
+        if thumbnail_url and _ensure_webp_thumbnail(thumbnail_url, webp_path):
             thumbnail = webp_rel_path
 
         md = '---\ntitle: "' + title + '"'
@@ -505,12 +505,9 @@ def qiita(dirname: str, html_escape: Callable[[str], str]):
                 f"Multiple matching folders found for date {date_without_dash} in {qiita_articles_dir}"
             )
 
-        md_filename = (
-            str(date)
-            + "-"
-            + title.replace(" ", "-").replace("/", "-").replace(":", "-")
-            + ".md"
-        )
+        # Windows reserves '?' in filenames. Keep the original title in the page.
+        filename_title = title.translate(str.maketrans(" /:?", "---？"))
+        md_filename = f"{date}-{filename_title}.md"
 
         with open(posts_dir / md_filename, "w", encoding="utf-8") as f:
             f.write(md)

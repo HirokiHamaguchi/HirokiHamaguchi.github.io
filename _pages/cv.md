@@ -166,8 +166,11 @@ redirect_from:
 
 ### Skills
 
+* Japan Statistical Society Certificate \| Grade 1
+  * [2026 examination](https://www.toukei-kentei.jp/info/past/pbt2026)
+
 * Chinese Proficiency Test (HSK) \| Level 5
-  * [Link](https://x.com/hari64boli64/status/1478605181592178691)
+  * [Tweet from 2022](https://x.com/hari64boli64/status/1478605181592178691)
 
 ### Competitive Programming
 
@@ -193,8 +196,11 @@ redirect_from:
 
 ### スキル
 
+* 統計検定 \| 1級合格
+  * [2026年の試験情報](https://www.toukei-kentei.jp/info/past/pbt2026)
+
 * 汉语水平考试 \| HSK 5級
-  * [Link](https://x.com/hari64boli64/status/1478605181592178691)
+  * [2022年のツイート](https://x.com/hari64boli64/status/1478605181592178691)
 
 ### 競技プログラミング
 
