@@ -32,7 +32,7 @@ def talks(dirname: str, html_escape: Callable[[str], str]):
 
         md += "\nauthors: '" + ", ".join(item.authors) + "'"
 
-        # Preserve original metadata for Japanese display and map geocoding.
+        # Keep the original display text independent of the map's location_id.
         for field in ("title_en", "authors_en", "venue_en", "location_en"):
             value = item.get(field)
             if isinstance(value, list):
