@@ -139,6 +139,7 @@ def publications(dirname: str, html_escape: Callable[[str], str]):
             os.path.join(dirname, "../_publications", md_filename),
             "w",
             encoding="utf-8",
+            newline="\n",
         ) as f:
             f.write(md)
 

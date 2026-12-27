@@ -86,7 +86,10 @@ def talks(dirname: str, html_escape: Callable[[str], str]):
         md_filename = os.path.basename(md_filename)
         print(md_filename)
         with open(
-            os.path.join(dirname, "../_talks/" + md_filename), "w", encoding="utf-8"
+            os.path.join(dirname, "../_talks/" + md_filename),
+            "w",
+            encoding="utf-8",
+            newline="\n",
         ) as f:
             f.write(md)
 

@@ -509,7 +509,7 @@ def qiita(dirname: str, html_escape: Callable[[str], str]):
         filename_title = title.translate(str.maketrans(" /:?", "---？"))
         md_filename = f"{date}-{filename_title}.md"
 
-        with open(posts_dir / md_filename, "w", encoding="utf-8") as f:
+        with open(posts_dir / md_filename, "w", encoding="utf-8", newline="\n") as f:
             f.write(md)
 
     conn.close()
